@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>復古卡通小遊戲遊樂場 | Vintage Cartoon Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 1930s Film Grain & Vignette Frame -->
+  <div class="film-vignette" aria-hidden="true"></div>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== GAME LIST / HUB VIEW ==================== -->
+    <section id="hub-view" class="view active" aria-label="遊戲清單">
+      <header class="marquee-header">
+        <div class="marquee-bulbs" aria-hidden="true"></div>
+        <div class="marquee-inner">
+          <div class="marquee-brand">
+            <span class="vintage-pill accent">1930s 復古卡通街機</span>
+            <h1 class="main-title">
+              <span class="title-zh">復古小遊戲清單</span>
+              <span class="title-en">CARTOON ARCADE</span>
+            </h1>
+          </div>
+
+          <div class="hub-controls">
+            <label class="control-item toggle-item">
+              <input id="film-grain-toggle" type="checkbox" checked />
+              <span>復古底片濾鏡</span>
+            </label>
+
+            <label class="control-item toggle-item">
+              <input id="sound-toggle" type="checkbox" checked />
+              <span>復古音效與配樂</span>
+            </label>
+
+            <button id="btn-hub-fullscreen" class="retro-btn small" type="button" title="切換瀏覽器全螢幕（Full HD 最佳體驗）">
+              ⛶ 全螢幕
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Game Cards Grid -->
+      <main class="games-section">
+        <div id="game-list-grid" class="game-grid"></div>
+      </main>
+
+      <footer class="hub-footer">
+        <span>提示：直接使用滑鼠即可暢玩所有小遊戲，進入遊戲後可隨時按 <kbd>ESC</kbd> 暫停</span>
+        <span>1930s Vintage Cartoon Mini-Games Collection</span>
+      </footer>
+    </section>
+
+    <!-- ==================== GAME STAGE VIEW ==================== -->
+    <section id="game-view" class="view" aria-label="遊戲畫面">
+      <div class="stage-topbar">
+        <button id="btn-back-hub" class="retro-btn secondary" type="button">
+          ◀ 返回遊戲清單
+        </button>
+
+        <div class="stage-title-badge">
+          <span id="stage-game-num" class="stage-num">小遊戲 1</span>
+          <strong id="stage-game-title">倒垃圾了！</strong>
+        </div>
+
+        <div class="stage-actions">
+          <button id="btn-next-track" class="retro-btn small" type="button" title="立即切換下一首復古背景配樂">
+            🎵 換曲
+          </button>
+          <button id="btn-stage-sound" class="retro-btn small" type="button" title="切換音效">
+            🔊 音效：開
+          </button>
+          <button id="btn-stage-help" class="retro-btn small" type="button" title="操作說明">
+            ❓ 玩法
+          </button>
+          <button id="btn-stage-fullscreen" class="retro-btn small" type="button" title="切換瀏覽器全螢幕（F11）">
+            ⛶ 全螢幕
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-stage-wrap">
+        <div class="canvas-frame">
+          <canvas id="game-canvas" width="1120" height="680"></canvas>
+
+          <!-- Dynamic Game Overlay (Start Screen / Pause / Game Over / Help) -->
+          <div id="game-overlay" class="game-overlay hidden"></div>
+        </div>
+      </div>
+
+      <div class="stage-footer-bar">
+        <div class="stage-tip">
+          <span class="tip-badge">🖱️ 滑鼠操作</span>
+          <span id="stage-control-hint">移動滑鼠控制方向並瞄準 ｜ 按下左鍵互動或出擊！</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
